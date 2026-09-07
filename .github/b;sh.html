@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Ilocos Norte, Laoag City</title>
+<style>
+  :root{
+    --blue:#0038A8;
+    --red:#CE1126;
+    --yellow:#FCD116;
+    --white:#FDFBF5;
+    --ink:#0B1A3A;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background:var(--white);
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:
+      linear-gradient(135deg,
+        var(--blue) 0%, var(--blue) 25%,
+        var(--white) 25%, var(--white) 50%,
+        var(--red) 50%, var(--red) 75%,
+        var(--yellow) 75%, var(--yellow) 100%);
+  }
+  .hero::before{ content:""; position:absolute; inset:0; background:rgba(11,26,58,0.35); }
+  .hero-content{ position:relative; z-index:2; padding: 2em 5vw; animation: rise .7s ease-out both; }
+  .eyebrow{ color:var(--yellow); font-weight:700; letter-spacing:.3em; text-transform:uppercase; font-size:.8rem; margin-bottom:1.2em; text-shadow:0 2px 6px rgba(0,0,0,.4); }
+  h1{ font-size:clamp(2rem, 6.5vw, 4.2rem); line-height:1.1; margin:0; font-weight:900; color:var(--white); letter-spacing:.01em; text-shadow: 4px 4px 0 rgba(0,0,0,.25); }
+  .sub{ margin-top:1.2em; max-width:50ch; margin-left:auto; margin-right:auto; color:var(--white); font-size:1.05rem; opacity:.95; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+  .cta{ margin-top:2em; display:flex; gap:1em; flex-wrap:wrap; justify-content:center; }
+  .btn{ font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:.82rem; padding:.9em 1.8em; border:2px solid var(--ink); cursor:pointer; box-shadow:4px 4px 0 var(--ink); transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+  .btn.primary{ background:var(--yellow); color:var(--ink); }
+  .btn.secondary{ background:var(--white); color:var(--ink); }
+  @keyframes rise{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+  .hero-icons{ display:flex; gap:1.4em; justify-content:center; margin-top:1.6em; font-size:1.8rem; filter:drop-shadow(0 2px 4px rgba(0,0,0,.3)); }
+  .scroll-cue{ position:absolute; bottom:2em; left:50%; transform:translateX(-50%); z-index:2; color:var(--white); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; opacity:.85; }
+
+  /* ============ CONTENT ============ */
+  .wrap{ max-width:1100px; margin:0 auto; padding: 5em 5vw 8em; }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); border:3px solid var(--ink); margin-bottom:4em; }
+  .stat{ padding:1.6em 1em; text-align:center; border-right:3px solid var(--ink); }
+  .stat:last-child{ border-right:none; }
+  .stat:nth-child(1){ background:var(--blue); color:var(--white); }
+  .stat:nth-child(2){ background:var(--white); }
+  .stat:nth-child(3){ background:var(--red); color:var(--white); }
+  .stat:nth-child(4){ background:var(--yellow); }
+  .stat .num{ font-size:clamp(1.2rem,2.8vw,1.7rem); font-weight:900; }
+  .stat .label{ font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; margin-top:.3em; opacity:.85; }
+
+  .section{ margin-bottom:4em; }
+  .section-head{ margin-bottom:1.8em; }
+  .kicker{ color:var(--red); font-weight:700; letter-spacing:.2em; text-transform:uppercase; font-size:.75rem; }
+  h2{ font-size:clamp(1.5rem,3.8vw,2.3rem); margin:.3em 0 0; font-weight:900; }
+  .section-head p{ margin:.6em 0 0; max-width:60ch; opacity:.75; font-size:.95rem; }
+
+  .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:3px solid var(--ink); }
+  .card{ padding:1.6em 1.3em; border-right:3px solid var(--ink); transition:background .2s ease, transform .15s ease; }
+  .card:last-child{ border-right:none; }
+  .card:hover{ background:#FBF7EA; }
+  .card .icon-box{
+    width:100%; aspect-ratio:4/3; margin-bottom:.8em; border:2px solid var(--ink);
+    background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .card .icon-box svg{ width:100%; height:100%; display:block; }
+  .card .tag{ font-size:.68rem; font-weight:900; color:var(--red); letter-spacing:.1em; margin-bottom:.5em; }
+  .card h3{ margin:0 0 .4em; font-size:1.08rem; }
+  .card p{ margin:0; font-size:.88rem; line-height:1.5; opacity:.85; }
+
+  .clickable{ cursor:pointer; position:relative; }
+  .clickable:hover .icon-box{ box-shadow:0 0 0 3px var(--yellow) inset; }
+  .clickable .view-more{
+    display:inline-block; margin-top:.7em; font-size:.72rem; font-weight:900;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--blue);
+  }
+  .clickable:hover .view-more{ text-decoration:underline; }
+
+  @media (max-width:760px){
+    .cards{ grid-template-columns:1fr; }
+    .card{ border-right:none; border-bottom:3px solid var(--ink); }
+    .card:last-child{ border-bottom:none; }
+    .stats{ grid-template-columns:1fr 1fr; }
+    .stat:nth-child(1),.stat:nth-child(2){ border-bottom:3px solid var(--ink); }
+  }
+
+  .quote{ text-align:center; padding:3em 2em; background:var(--ink); color:var(--white); margin-bottom:4em; }
+  .quote blockquote{ max-width:56ch; margin:0 auto; font-size:clamp(1.1rem,2.4vw,1.5rem); font-weight:700; line-height:1.45; }
+  .quote blockquote span{ color:var(--yellow); }
+  .quote cite{ display:block; margin-top:1em; font-style:normal; font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; opacity:.7; }
+
+  .footer{ text-align:center; }
+  .footer h2{ margin-bottom:.4em; }
+  .footer p{ max-width:46ch; margin:0 auto 1.4em; opacity:.75; }
+
+  .foot-note{ text-align:center; padding:1.4em; font-size:.68rem; letter-spacing:.15em; text-transform:uppercase; color:var(--white); background:var(--blue); }
+
+  /* ============ MODAL ============ */
+  .modal-overlay{
+    display:none;
+    position:fixed; inset:0; z-index:100;
+    background:rgba(11,26,58,0.75);
+    align-items:center; justify-content:center;
+    padding:4vh 4vw;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background:var(--white);
+    border:3px solid var(--ink);
+    box-shadow:10px 10px 0 rgba(0,0,0,.3);
+    max-width:640px; width:100%;
+    max-height:90vh; overflow-y:auto;
+    animation: pop .25s ease-out both;
+  }
+  @keyframes pop{ from{opacity:0; transform:scale(.95);} to{opacity:1; transform:scale(1);} }
+
+  .modal-image{
+    width:100%; aspect-ratio:16/9; background:#fff;
+    border-bottom:3px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .modal-image svg{ width:100%; height:100%; display:block; }
+
+  .modal-body{ padding:1.8em 2em 2.2em; }
+  .modal-tag{ font-size:.7rem; font-weight:900; color:var(--red); letter-spacing:.12em; text-transform:uppercase; }
+  .modal-body h3{ margin:.3em 0 .8em; font-size:1.5rem; font-weight:900; }
+  .modal-body .modal-meaning-label{
+    font-size:.7rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-bottom:.4em; display:block;
+  }
+  .modal-body p{ margin:0 0 1em; font-size:.95rem; line-height:1.6; opacity:.9; }
+  .modal-close{
+    position:sticky; top:0; float:right; margin:.8em .8em 0 0;
+    background:var(--red); color:var(--white); border:2px solid var(--ink);
+    width:34px; height:34px; font-weight:900; cursor:pointer; font-size:1rem;
+    box-shadow:3px 3px 0 var(--ink); z-index:5;
+  }
+  .modal-close:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink); }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Ilocos Norte · Philippines</div>
+      <h1>WELCOME TO<br>ILOCOS NORTE<br>LAOAG CITY</h1>
+      <p class="sub">Home of the Pamulinawen Festival — where Ilocano music, heritage food, and handwoven tradition fill the streets every February.</p>
+      <div class="cta">
+        <button class="btn primary" onclick="document.getElementById('foods-section').scrollIntoView({behavior:'smooth'})">Festival Foods</button>
+        <button class="btn secondary" onclick="document.getElementById('cloths-section').scrollIntoView({behavior:'smooth'})">Traditional Attire</button>
+      </div>
+      <div class="hero-icons">
+        <span>💃</span><span>🥓</span><span>🧵</span><span>👑</span><span>🎆</span>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll ↓</div>
+  </section>
+
+  <div class="wrap">
+
+    <div class="stats">
+      <div class="stat"><div class="num">Feb 8–10</div><div class="label">Festival Dates</div></div>
+      <div class="stat"><div class="num">1985</div><div class="label">First Celebrated</div></div>
+      <div class="stat"><div class="num">Abel Iloko</div><div class="label">Signature Weave</div></div>
+      <div class="stat"><div class="num">Street Dance</div><div class="label">Main Highlight</div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div class="kicker">About</div>
+        <h2>The Pamulinawen Festival</h2>
+        <p>Named after the well-loved Ilocano folk song, Pamulinawen is Laoag City's grandest celebration — a blend of street dancing, a beauty pageant, an agro-industrial fair, and days of Ilocano food and heritage on full display. Click any food or garment below to see it up close and learn what it means.</p>
+      </div>
+    </div>
+
+    <!-- ===================== FESTIVAL FOODS ===================== -->
+    <div class="section" id="foods-section">
+      <div class="section-head">
+        <div class="kicker">Festival Foods</div>
+        <h2>What's Cooking at Pamulinawen</h2>
+        <p>Food stalls and home kitchens across Laoag turn out Ilocano classics — dishes built on garlic, vinegar, and bagoong that define the region's cooking. Tap a dish to learn its story.</p>
+      </div>
+      <div class="cards" id="foods-grid"></div>
+    </div>
+
+    <!-- ===================== TRADITIONAL CLOTHS ===================== -->
+    <div class="section" id="cloths-section">
+      <div class="section-head">
+        <div class="kicker">Traditional Cloths</div>
+        <h2>Dressed in Abel Iloko</h2>
+        <p>Street dancers and pageant candidates parade in garments woven from abel Iloko — handloomed cotton cloth that has defined Ilocano dress for generations. Tap a garment to learn more.</p>
+      </div>
+      <div class="cards" id="cloths-grid"></div>
+    </div>
+
+    <div class="quote">
+      <blockquote>"Pamulinawen, <span>agkaasi ka man</span>..."</blockquote>
+      <cite>From the traditional Ilocano folk song that gives the festival its name</cite>
+    </div>
+
+    <div class="footer">
+      <h2>Join the Celebration</h2>
+      <p>Every February, Laoag City fills its streets with dance, garlic-scented food stalls, and the woven colors of Ilocano tradition.</p>
+      <button class="btn primary" style="background:var(--red); color:var(--white);">Mark the Dates</button>
+    </div>
+
+  </div>
+
+  <div class="foot-note">Welcome to Ilocos Norte · Laoag City · Pamulinawen Festival</div>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-image" id="modal-image"></div>
+      <div class="modal-body">
+        <div class="modal-tag" id="modal-tag"></div>
+        <h3 id="modal-title"></h3>
+        <span class="modal-meaning-label">What it means</span>
+        <p id="modal-meaning"></p>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ---------- simple flat-illustration SVGs (no external images needed) ---------- */
+const svg = {
+  bagnet: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <ellipse cx="120" cy="130" rx="95" ry="22" fill="#E4E4E4"/>
+    <ellipse cx="120" cy="122" rx="90" ry="18" fill="#ffffff" stroke="#0B1A3A" stroke-width="2"/>
+    <g>
+      <rect x="55" y="70" width="45" height="55" rx="6" fill="#E8B360" stroke="#0B1A3A" stroke-width="2"/>
+      <rect x="105" y="60" width="45" height="65" rx="6" fill="#F0C878" stroke="#0B1A3A" stroke-width="2"/>
+      <rect x="155" y="72" width="42" height="53" rx="6" fill="#E0A94F" stroke="#0B1A3A" stroke-width="2"/>
+      <path d="M58 85 h39 M58 100 h39 M108 78 h39 M108 95 h39 M158 88 h36 M158 103 h36" stroke="#8A5A22" stroke-width="2" opacity=".5"/>
+    </g>
+  </svg>`,
+  longganisa: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <ellipse cx="120" cy="140" rx="100" ry="24" fill="#1A1A1A"/>
+    <ellipse cx="120" cy="132" rx="95" ry="20" fill="#3A3A3A"/>
+    <g stroke="#0B1A3A" stroke-width="2">
+      <ellipse cx="70" cy="105" rx="28" ry="18" fill="#C9502F"/>
+      <ellipse cx="118" cy="95" rx="28" ry="18" fill="#D45C36"/>
+      <ellipse cx="166" cy="108" rx="28" ry="18" fill="#C9502F"/>
+      <path d="M97 100 q6 10 0 18" fill="none"/>
+      <path d="M145 100 q6 8 0 16" fill="none"/>
+    </g>
+  </svg>`,
+  pinakbet: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <path d="M35 100 a85 55 0 0 0 170 0 z" fill="#C97B3D" stroke="#0B1A3A" stroke-width="2"/>
+    <ellipse cx="120" cy="100" rx="85" ry="20" fill="#E4A45E" stroke="#0B1A3A" stroke-width="2"/>
+    <circle cx="90" cy="92" r="14" fill="#5B7F3A"/>
+    <circle cx="130" cy="88" r="16" fill="#EFA23B"/>
+    <ellipse cx="160" cy="95" rx="16" ry="12" fill="#6E4A8E"/>
+    <circle cx="105" cy="100" r="10" fill="#7BA34E"/>
+    <rect x="60" y="90" width="6" height="26" rx="3" fill="#5B7F3A"/>
+    <rect x="70" y="86" width="6" height="26" rx="3" fill="#6E9A44"/>
+  </svg>`,
+  dinardaraan: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <path d="M35 95 a85 50 0 0 0 170 0 z" fill="#5A3A2A" stroke="#0B1A3A" stroke-width="2"/>
+    <ellipse cx="120" cy="95" rx="85" ry="18" fill="#2E1B14" stroke="#0B1A3A" stroke-width="2"/>
+    <ellipse cx="95" cy="90" rx="14" ry="9" fill="#8A5A3C"/>
+    <ellipse cx="135" cy="96" rx="16" ry="10" fill="#7A4E32"/>
+    <ellipse cx="155" cy="86" rx="10" ry="7" fill="#8A5A3C"/>
+  </svg>`,
+  "poqui-poqui": `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <ellipse cx="120" cy="120" rx="90" ry="22" fill="#E4E4E4"/>
+    <ellipse cx="120" cy="112" rx="85" ry="18" fill="#ffffff" stroke="#0B1A3A" stroke-width="2"/>
+    <path d="M75 100 q45 -35 90 0 q-10 22 -45 22 q-35 0 -45 -22 z" fill="#5B3A66" stroke="#0B1A3A" stroke-width="2"/>
+    <path d="M95 95 q25 -14 50 0" stroke="#F4D35E" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  "tupig-basi": `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <g>
+      <path d="M40 70 h70 v45 h-70 z" fill="#4B7A3C" stroke="#0B1A3A" stroke-width="2"/>
+      <path d="M40 70 l10 -12 h50 l10 12" fill="#5C8E48" stroke="#0B1A3A" stroke-width="2"/>
+      <path d="M60 70 v45 M95 70 v45" stroke="#3A5F2E" stroke-width="2"/>
+    </g>
+    <g>
+      <path d="M150 55 h35 v20 h10 v55 h-55 v-55 h10 z" fill="#C9502F" stroke="#0B1A3A" stroke-width="2"/>
+      <rect x="150" y="75" width="55" height="12" fill="#8A2E1E"/>
+    </g>
+  </svg>`,
+  abel: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <rect x="30" y="30" width="180" height="120" fill="#ffffff" stroke="#0B1A3A" stroke-width="3"/>
+    <g stroke-width="10">
+      <rect x="30" y="30" width="180" height="10" fill="#CE1126"/>
+      <rect x="30" y="55" width="180" height="10" fill="#0038A8"/>
+      <rect x="30" y="80" width="180" height="10" fill="#FCD116"/>
+      <rect x="30" y="105" width="180" height="10" fill="#CE1126"/>
+      <rect x="30" y="130" width="180" height="10" fill="#0038A8"/>
+    </g>
+    <g opacity=".5" stroke="#0B1A3A" stroke-width="2">
+      <line x1="65" y1="30" x2="65" y2="150"/>
+      <line x1="100" y1="30" x2="100" y2="150"/>
+      <line x1="135" y1="30" x2="135" y2="150"/>
+      <line x1="170" y1="30" x2="170" y2="150"/>
+    </g>
+  </svg>`,
+  barotsaya: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <path d="M95 35 q25 -12 50 0 l12 25 -18 8 v20 h-38 v-20 l-18 -8 z" fill="#FFFFFF" stroke="#0B1A3A" stroke-width="2"/>
+    <path d="M90 88 h60 l22 62 h-104 z" fill="#CE1126" stroke="#0B1A3A" stroke-width="2"/>
+    <path d="M90 88 h60 l6 16 h-72 z" fill="#0038A8" stroke="#0B1A3A" stroke-width="2"/>
+    <path d="M75 45 q-20 10 -22 35 l20 6 q4 -20 14 -28 z" fill="#FCD116" stroke="#0B1A3A" stroke-width="2"/>
+    <path d="M165 45 q20 10 22 35 l-20 6 q-4 -20 -14 -28 z" fill="#FCD116" stroke="#0B1A3A" stroke-width="2"/>
+  </svg>`,
+  camisa: `<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
+    <rect width="240" height="180" fill="#FDFBF5"/>
+    <path d="M90 40 h60 l25 22 -14 14 -11 -8 v82 h-60 v-82 l-11 8 -14 -14 z" fill="#FDFBF5" stroke="#0B1A3A" stroke-width="2"/>
+    <line x1="120" y1="55" x2="120" y2="145" stroke="#0B1A3A" stroke-width="2" stroke-dasharray="4 4"/>
+    <circle cx="120" cy="70" r="3" fill="#0B1A3A"/>
+    <circle cx="120" cy="90" r="3" fill="#0B1A3A"/>
+    <circle cx="120" cy="110" r="3" fill="#0B1A3A"/>
+    <rect x="90" y="140" width="60" height="10" fill="#CE1126" opacity=".8"/>
+  </svg>`
+};
+
+const foods = [
+  { id:"bagnet", tag:"BAGNET", title:"Crispy Twice-Fried Pork",
+    desc:"Boiled then deep-fried pork belly, crackling and golden.",
+    meaning:"Bagnet is boiled until tender, air-dried, then deep-fried twice — first to cook it through, then again just before serving for its signature crunch. During Pamulinawen it's the festival's most-photographed food stall item, served with sinamak (spiced vinegar) and standing as a point of pride for Ilocano cooking technique." },
+  { id:"longganisa", tag:"LONGGANISA", title:"Garlic Sausage",
+    desc:"Small, tangy, garlic-heavy pork sausages.",
+    meaning:"Ilocano longganisa is packed with garlic and a distinct sourness from vinegar, setting it apart from sausages in other Philippine regions. It's a breakfast staple across Ilocos Norte, and during the festival it's sold grilled on sticks by street vendors as a quick, flavorful bite." },
+  { id:"pinakbet", tag:"PINAKBET", title:"Vegetable Medley",
+    desc:"Squash, eggplant, and okra seasoned with bagoong.",
+    meaning:"Pinakbet means \"shrunk\" or \"shrivelled\" in Ilocano, referring to how the vegetables are cooked down. Built on native vegetables and fermented bagoong (shrimp paste), it represents the resourcefulness of Ilocano farming communities and is considered one of the region's defining dishes." },
+  { id:"dinardaraan", tag:"DINARDARAAN", title:"Ilocano Pork Blood Stew",
+    desc:"Pork simmered with blood, vinegar, and spices.",
+    meaning:"Known elsewhere in the Philippines as dinuguan, the Ilocano version leans heavier on vinegar for a sharper tang. It reflects a whole-animal cooking tradition common in Ilocano households, where nothing from the butchered pig goes to waste — fitting for a festival built on shared community meals." },
+  { id:"poqui-poqui", tag:"POQUI-POQUI", title:"Roasted Eggplant Relish",
+    desc:"Charred eggplant sautéed with egg, tomato, and onion.",
+    meaning:"The eggplant is grilled directly over fire until the skin blackens, then peeled and mashed before being sautéed with egg and aromatics. The smoky char is the whole point — a simple, humble dish that shows up on nearly every Ilocano home table and festival food stall alike." },
+  { id:"tupig-basi", tag:"TUPIG & BASI", title:"Sweets & Sugarcane Wine",
+    desc:"Grilled rice cakes wrapped in banana leaf, with basi wine.",
+    meaning:"Tupig is a sticky rice, coconut, and sugar cake grilled inside banana leaves until lightly charred. Basi is Ilocos' traditional wine, fermented from sugarcane juice and aged for months or years. Together they close out festival meals — one sweet, one for toasting the celebration." }
+];
+
+const cloths = [
+  { id:"abel", tag:"ABEL ILOKO", title:"Handwoven Heritage Cloth",
+    desc:"Cotton fabric woven on traditional wooden looms.",
+    meaning:"Abel Iloko is handloomed cotton cloth, woven on wooden looms passed down through generations of Ilocano weaving families. Patterns are built entirely from the geometry of the weave — stripes, checks, and diamond motifs — rather than printed designs, making each piece a product of hours of manual craftsmanship." },
+  { id:"barotsaya", tag:"BARO'T SAYA", title:"Women's Ensemble",
+    desc:"A blouse-and-skirt set often made in abel weave.",
+    meaning:"Baro't saya (\"blouse and skirt\") is a traditional Filipino women's outfit, and in Ilocos it's often rendered in abel weave rather than the butterfly-sleeved terno style used elsewhere. A pañuelo — a folded shawl — drapes over the shoulders, and it's the standard dress for pageant candidates and cultural dancers during Pamulinawen." },
+  { id:"camisa", tag:"CAMISA DE CHINO", title:"Men's Attire",
+    desc:"A loose collarless shirt paired with woven trousers.",
+    meaning:"The camisa de chino is a lightweight, collarless shirt originally worn by Filipino farmers and laborers for its breathability in the tropical heat. Paired with woven abel trousers, it remains the standard men's festival costume for street dancers representing Ilocano heritage." }
+];
+
+function renderCards(list, gridId){
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = list.map(item => `
+    <div class="card clickable" onclick="openModal('${item.id}')">
+      <div class="icon-box">${svg[item.id]}</div>
+      <div class="tag">${item.tag}</div>
+      <h3>${item.title}</h3>
+      <p>${item.desc}</p>
+      <span class="view-more">Tap to learn more →</span>
+    </div>
+  `).join("");
+}
+
+renderCards(foods, "foods-grid");
+renderCards(cloths, "cloths-grid");
+
+const allItems = [...foods, ...cloths];
+
+function openModal(id){
+  const item = allItems.find(i => i.id === id);
+  if(!item) return;
+  document.getElementById("modal-image").innerHTML = svg[item.id];
+  document.getElementById("modal-tag").textContent = item.tag;
+  document.getElementById("modal-title").textContent = item.title;
+  document.getElementById("modal-meaning").textContent = item.meaning;
+  document.getElementById("modal-overlay").classList.add("open");
+}
+function closeModal(){
+  document.getElementById("modal-overlay").classList.remove("open");
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+</script>
+
+</body>
+</html>
